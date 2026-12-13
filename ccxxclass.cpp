@@ -749,7 +749,7 @@ void CCxxClass::CollectNeededModelHeader(std::shared_ptr<MElement> e, HeaderList
                 extramodelheader.push_back(shared_this());
             }
             for (auto & i : Supplier) {
-                if (i.getElement()->IsClassBased() && !(i.getConnector()->HasStereotype("use"))) {
+                if ((i.getElement()) && (i.getElement()->IsClassBased()) && !(i.getConnector()->HasStereotype("use"))) {
                     if ((i.getElement()->type == eElementType::ExternClass) || (i.getElement()->type == eElementType::QtClass)) {
                         extramodelheader.push_back(std::dynamic_pointer_cast<CClassBase>(i.getElement()));
                     } else {
@@ -996,7 +996,7 @@ void CCxxClass::DumpOperationDecl(std::ostream& hdr, int indent) {
                     if (op->isQuery) {
                         hdr << " const";
                     }
-                    if ((op->mException.empty()) && (!op->HasStereotype("delete"))) {
+                    if ((op->mException.empty()) && (!op->HasStereotype("delete")) && (!op->isQuery)) {
                         hdr << " noexcept";
                     }
                     if (mIsInterface && op->isAbstract) {
@@ -1628,7 +1628,15 @@ void CCxxClass::DumpPackageOperationDefinition(std::ostream &src, bool aStatic) 
                 if (op->GetReturnDefault().empty()) {
                     src << "    " << rettype << " " << op->GetReturnName() << ";\n";
                 } else {
-                    src << "    " << rettype << " " << op->GetReturnName() << " = " << op->GetReturnDefault() << ";\n";
+                    std::string dv = op->GetReturnDefault();
+                    size_t start = dv.find_first_not_of(" \t");
+                    if (start != std::string::npos)
+                        dv = dv.substr(start);
+                    if (!dv.empty() && dv[0] == '=') {
+                        src << "    " << rettype << " " << op->GetReturnName() << " " << op->GetReturnDefault() << ";\n";
+                    } else {
+                        src << "    " << rettype << " " << op->GetReturnName() << " (" << op->GetReturnDefault() << ");\n";
+                    }
                 }
             }
             //
@@ -1681,7 +1689,7 @@ void CCxxClass::DumpOperationDefinition(std::ostream &src) {
                         if (op->isQuery) {
                             src << " const ";
                         }
-                        if ((op->mException.empty()) && (!op->HasStereotype("slot"))) {
+                        if ((op->mException.empty()) && (!op->HasStereotype("slot")) && (!op->isQuery)) {
                             src << " noexcept";
                         }
                     } else {
@@ -1705,7 +1713,15 @@ void CCxxClass::DumpOperationDefinition(std::ostream &src) {
                         if (op->GetReturnDefault().empty()) {
                             src << "    " << rettype << " " << op->GetReturnName() << ";\n";
                         } else {
-                            src << "    " << rettype << " " << op->GetReturnName() << " = " << op->GetReturnDefault() << ";\n";
+                            std::string dv = op->GetReturnDefault();
+                            size_t start = dv.find_first_not_of(" \t");
+                            if (start != std::string::npos)
+                                dv = dv.substr(start);
+                            if (!dv.empty() && dv[0] == '=') {
+                                src << "    " << rettype << " " << op->GetReturnName() << " " << op->GetReturnDefault() << ";\n";
+                            } else {
+                                src << "    " << rettype << " " << op->GetReturnName() << " (" << op->GetReturnDefault() << ");\n";
+                            }
                         }
                     }
 
@@ -2046,7 +2062,7 @@ void CCxxClass::Dump(std::shared_ptr<MModel> model) {
     bool req=false;
 
     for (auto & s : Supplier) {
-        if ((s.getConnector()->type == eElementType::Dependency) && (s.getElement()->type == eElementType::Requirement)) {
+        if ((s.getElement()) && (s.getConnector()) && (s.getConnector()->type == eElementType::Dependency) && (s.getElement()->type == eElementType::Requirement)) {
             auto requirement = std::dynamic_pointer_cast<CRequirement>(s.getElement());
 
             if (!req) {
@@ -2070,7 +2086,7 @@ void CCxxClass::Dump(std::shared_ptr<MModel> model) {
 
         for (auto& s : Supplier) {
 
-            if ((s.getConnector()->type == eElementType::Dependency) && (s.getElement()->type == eElementType::Requirement)) {
+            if ((s.getConnector()) && (s.getElement()) && (s.getConnector()->type == eElementType::Dependency) && (s.getElement()->type == eElementType::Requirement)) {
                 auto requirement = std::dynamic_pointer_cast<CRequirement>(s.getElement());
 
                 if (!req) {
@@ -2519,7 +2535,7 @@ void CCxxClass::DumpInlineOperations(std::ostream &hdr) {
                         if (op->isQuery) {
                             hdr << " const ";
                         }
-                        if (op->mException.empty()) {
+                        if (op->mException.empty() && (!op->isQuery)) {
                             hdr << " noexcept";
                         }
                     } else {
@@ -2545,7 +2561,15 @@ void CCxxClass::DumpInlineOperations(std::ostream &hdr) {
                         if (op->GetReturnDefault().empty()) {
                             hdr << "    " << rettype << " " << op->GetReturnName() << ";\n";
                         } else {
-                            hdr << "    " << rettype << " " << op->GetReturnName() << " = " << op->GetReturnDefault() << ";\n";
+                            std::string dv = op->GetReturnDefault();
+                            size_t start = dv.find_first_not_of(" \t");
+                            if (start != std::string::npos)
+                                dv = dv.substr(start);
+                            if (!dv.empty() && dv[0] == '=') {
+                                hdr << "    " << rettype << " " << op->GetReturnName() << " " << op->GetReturnDefault() << ";\n";
+                            } else {
+                                hdr << "    " << rettype << " " << op->GetReturnName() << " (" << op->GetReturnDefault() << ");\n";
+                            }
                         }
                     }
 
