@@ -29,7 +29,7 @@ class CCClass : public CClassBase
 {
 public:
     CCClass() = default;
-    CCClass(const std::string &aId, std::shared_ptr<MElement> e) : CClassBase(aId, e) {has_src=".cpp"; has_hdr=".h";type = eElementType::CClass;}
+    CCClass(const std::string &aId, std::shared_ptr<MElement> e) : CClassBase(aId, e) {has_src=".c"; has_hdr=".h";type = eElementType::CClass;}
     virtual ~CCClass() = default;
     //
     //  Virtuals from MElement

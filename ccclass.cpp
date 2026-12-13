@@ -318,8 +318,12 @@ void CCClass::DumpOperationDecl(std::ostream& hdr) {
                 dump=false;
             }
             auto op = std::dynamic_pointer_cast<COperation>(*mo);
-
+            hdr << op->getHeader(-1);  //  Do no automatic indent increase.
             std::string pdecl=op->GetParameterDecl(NameSpace());
+            if (pdecl.empty()) {
+                pdecl = "void";
+            }
+
             hdr << op->GetReturnType(NameSpace()) << " ";
             hdr << op->name << "(" <<  pdecl << ") ;\n";
         }
@@ -493,7 +497,7 @@ void CCClass::DumpOperationDefinition(std::ostream &src) {
             auto op = std::dynamic_pointer_cast<COperation>(*mo);
             //
             //  Dump any comment before the function prototype.
-            mo->DumpComment(src, 0, 130);
+            src << op->getSourceHeader(0);
             std::string pdef=op->GetParameterDefinition(NameSpace());
 
             rettype=op->GetReturnType(NameSpace());
@@ -501,11 +505,11 @@ void CCClass::DumpOperationDefinition(std::ostream &src) {
                 rettype=rettype.substr(0, rettype.size()-1);
             }
             src << "static " << rettype << " ";
-            if (pdef == "void") {
-                src << op->name << "() {\n";
-            } else {
-                src << op->name << "(" << pdef << ") {\n";
+            if (pdef.empty()) {
+                pdef = "void";
             }
+            src << op->name << "(" << pdef << ") {\n";
+
             if ((op->GetReturnType(NameSpace()) != "void") && (op->GetReturnType(NameSpace()) == rettype)) {
                 src << "    " << rettype << " " << op->GetReturnName();
                 if (!op->GetReturnDefault().empty()) {
@@ -526,7 +530,7 @@ void CCClass::DumpOperationDefinition(std::ostream &src) {
             auto op = std::dynamic_pointer_cast<COperation>(*mo);
             //
             //  Dump any comment before the function prototype.
-            mo->DumpComment(src, 0, 130);
+            src << op->getSourceHeader(0);
             std::string pdef=op->GetParameterDefinition(NameSpace());
 
             rettype=op->GetReturnType(NameSpace());
@@ -536,11 +540,12 @@ void CCClass::DumpOperationDefinition(std::ostream &src) {
 
             src << rettype << " ";
 
-            if (pdef == "void") {
-                src << op->name << "() {\n";
-            } else {
-                src << op->name << "(" << pdef << ") {\n";
+            if (pdef.empty()) {
+                pdef = "void";
             }
+
+            src << op->name << "(" << pdef << ") {\n";
+
             if ((op->GetReturnType(NameSpace()) != "void") && (op->GetReturnType(NameSpace()) == rettype)) {
                 src << "    " << rettype << " " << op->GetReturnName();
                 if (!op->GetReturnDefault().empty()) {
@@ -571,7 +576,7 @@ void CCClass::Dump(std::shared_ptr<MModel> model) {
     DumpFileHeader(hdr, name, ".h");
     DumpGuardHead(hdr, name);
     DumpPublicMacros(hdr);
-    DumpFileHeader(src, name, ".cpp");
+    DumpFileHeader(src, name, ".c");
     donelist.clear();
     //
     //  Create forwards from list of optional headers.
@@ -614,7 +619,6 @@ void CCClass::Dump(std::shared_ptr<MModel> model) {
     donelist.clear();
 
     DumpNeededIncludes(src, thisbase, donelist, oplist);
-    src << "// Optional\n";
 
     oplist.clear();
     DumpOptionalIncludes(src, thisbase, donelist, oplist);

@@ -353,7 +353,7 @@ void CClassBase::DumpFileHeader(std::ofstream &s, const std::string& fname, cons
     if (aExt == ".hpp") {
         output = gCxxHppFileHeader;
     }
-    if (aExt == ".cpp") {
+    if ((aExt == ".cpp")  || (aExt == ".c")) {
         output = gCxxCppFileHeader;
     }
 
@@ -380,6 +380,7 @@ void CClassBase::DumpFileHeader(std::ofstream &s, const std::string& fname, cons
         output.replace(position, cMailTag.size(), aEmail);
     }
     s << output;
+    DumpComment(s, 0, 100, "/*", " *", " */");
 }
 
 void CClassBase::DumpGuardHead(std::ofstream &s, const std::string& name, std::string aNameSpace)
