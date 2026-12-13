@@ -85,7 +85,7 @@ public:
     SubsystemFormat mSubsystemFormat = SubsystemFormat::EAXMI;
     std::ofstream   mExportFile;
     bool            m_init_done = false;       //  Prevent double initialization.
-    std::string     m_cxxstandard = "c++17";
+    std::string     m_cxxstandard = "c++20";
     std::string     mBuildSystem  = "make";    //  Define the file type and content for the buildsystem.
 };
 
