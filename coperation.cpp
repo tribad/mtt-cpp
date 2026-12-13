@@ -98,6 +98,9 @@ void COperation::Prepare(void) {
     if (HasStereotype("inline")) {
         isInline = true;
     }
+    if (HasStereotype("pure")) {
+        isPure = true;
+    }
     //
     //  Need to sort operations and attributes.
     std::multimap<int64_t, MElementRef> sorting;
