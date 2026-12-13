@@ -30,136 +30,151 @@ namespace util
 class util {
 };
 //
-// @brief TODO
+// @brief Remove leading and trailing whitespace from a string.
 //
-// @param[in]     aText
+// @param[in]     aText  The input string.
 //
-// @return The attribute value.
+// @return The trimmed string.
 //
 //
 std::string trim(std::string_view aText) ;
 //
-// @brief TODO
+// @brief Convert all characters in a string to lowercase.
 //
-// @param[in]     aText
+// @param[in]     aText  The input string.
 //
-// @return The attribute value.
+// @return The lowercase string.
 //
 //
 std::string tolower(std::string_view aText) ;
 //
-// @brief TODO
+// @brief Convert all characters in a string to uppercase.
 //
-// @param[in]     aText
+// @param[in]     aText  The input string.
 //
-// @return The attribute value.
+// @return The uppercase string.
 //
 //
 std::string toupper(std::string_view aText) ;
 //
-// @brief TODO
+// @brief Replace special characters (.,;:/() -) with underscores.
 //
-// @param[in]     aText
+// @param[in]     aText  The input string.
 //
-// @return The attribute value.
+// @return The normalized string.
 //
 //
 std::string normalize(std::string_view aText) ;
 //
-// @brief TODO
+// @brief Escape special characters (
 //
-// @param[in]     aText
+// , \t, \\, ", \r, \b).
 //
-// @return The attribute value.
+// @param[in]     aText  The input string.
+//
+// @return The escaped string.
 //
 //
 std::string escape(std::string_view aText) ;
 //
-// @brief TODO
+// @brief Escape HTML special characters (&, <, >, ", ').
 //
-// @param[in]     aText
+// @param[in]     aText  The input string.
 //
-// @return The attribute value.
+// @return The HTML-escaped string.
 //
 //
 std::string escapeHTML(std::string_view aText) ;
 //
-// @brief TODO
+// @brief Convert HTML entities (>, <, ", ', &) back to their character equivalents.
 //
-// @param[in]     aText
+// @param[in]     aText  The input string.
 //
-// @return The attribute value.
+// @return The unescaped string.
 //
 //
 std::string fromHTML(std::string_view aText) ;
 //
-// @brief TODO
+// @brief Replace spaces and slashes with dashes.
 //
-// @param[in]     aText
+// @param[in]     aText  The input string.
 //
-// @return The attribute value.
+// @return The string with dashes.
 //
 //
 std::string toDash(std::string_view aText) ;
 //
-// @brief TODO
+// @brief Split a string into tokens using the specified delimiter characters.
 //
-// @param[in]     aLine
-// @param[in]     aDelimiter
+// Empty tokens are removed. Each token is trimmed of leading and trailing whitespace.
 //
-// @return The attribute value.
+// @param[in]     aLine      The input string.
+// @param[in]     aDelimiter The delimiter characters.
+//
+// @return The vector of tokens.
 //
 //
 std::vector<std::string> tokenize(std::string_view aLine, std::string_view aDelimiter = " \t") ;
 //
-// @brief TODO
+// @brief Parse a type list from text.
 //
-// @param[in]     aText
+// Expects entries in the format "namespace::type" or "type".
+// Entries are separated by commas. Template parameters (<...>) are handled.
 //
-// @return The attribute value.
+// @param[in]     aText  The input string containing type definitions.
+//
+// @return The vector of (namespace, type) pairs.
 //
 //
 std::vector<std::pair<std::string, std::string>> typelist(std::string_view aText) ;
 //
-// @brief TODO
+// @brief Get the current working directory.
 //
-// @return The attribute value.
+// @return The current working directory path.
 //
 //
 std::string getcwd() ;
 //
-// @brief TODO
+// @brief Create a directory.
 //
-// @param[in]     aPath
-// @param[in]     aMode
-// @param[in]     aCreateParents
+// If aCreateParents is true, all parent directories are created as well.
 //
-// @return The attribute value.
+// @param[in]     aPath          The directory path to create.
+// @param[in]     aMode          The permission mode (default 0755).
+// @param[in]     aCreateParents Whether to create parent directories (default true).
+//
+// @return 0 on success
+//         -1 on error.
 //
 //
 int mkdir(std::string_view aPath, int aMode = 0755, bool aCreateParents = true) ;
 //
-// @brief TODO
+// @brief Change the current working directory.
 //
-// @param[in]     aPath
+// @param[in]     aPath  The target directory path.
 //
-// @return The attribute value.
+// @return 0 on success
+//         -1 on error.
 //
 //
 int chdir(std::string_view aPath) ;
 //
-// @brief TODO
+// @brief Remove an empty directory.
 //
-// @param[in]     aPath
+// @param[in]     aPath  The directory path to remove.
 //
-// @return The attribute value.
+// @return 0 on success
+//         -1 on error.
 //
 //
 int rmdir(std::string_view aPath) ;
 //
-// @brief TODO
+// @brief Get the user's home directory.
 //
-// @return The attribute value.
+// On Linux, uses getpwuid_r(). On Windows, reads USERPROFILE environment variable.
+// Falls back to "/tmp/" if the home directory cannot be determined.
+//
+// @return The home directory path.
 //
 //
 std::string homedir() ;

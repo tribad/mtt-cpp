@@ -37,7 +37,7 @@ std::string gDirectory = "./";
 //         -1 - error
 //
 int main(const int  argc, const char* argv[]) {
-    int exit_code = -1;
+    int exit_code (-1);
 // User-Defined-Code:AAAAAAGiai0ConNHx1E=
 
     //

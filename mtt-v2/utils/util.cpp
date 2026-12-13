@@ -36,98 +36,101 @@
 namespace util
 {
 //
-// @brief TODO
+// @brief Remove leading and trailing whitespace from a string.
 //
-// @param[in]     aText
+// @param[in]     aText  The input string.
 //
-// @return The attribute value.
+// @return The trimmed string.
 //
 std::string trim(std::string_view aText) {
-    std::string result;
+    std::string result (aText);
 // User-Defined-Code:AAAAAAGibsSDscWAeYc=
-    result = aText;
+    size_t start;
+    size_t end;
+
     // Remove leading whitespace
-    size_t start = result.find_first_not_of(" \t\n\r\f\v");
-    if (start == std::string::npos) return {};
-    // Remove trailing whitespace
-    size_t end = result.find_last_not_of(" \t\n\r\f\v");
-    return result.substr(start, end - start + 1);
+    start = result.find_first_not_of(" \t\n\r\f\v");
+    if (start == std::string::npos) {
+        result.clear();
+    } else {
+        // Remove trailing whitespace
+        end = result.find_last_not_of(" \t\n\r\f\v");
+        result = result.substr(start, end - start + 1);
+    }
 // End-Of-UDC:AAAAAAGibsSDscWAeYc=
     return  (result);
 }
 
 //
-// @brief TODO
+// @brief Convert all characters in a string to lowercase.
 //
-// @param[in]     aText
+// @param[in]     aText  The input string.
 //
-// @return The attribute value.
+// @return The lowercase string.
 //
 std::string tolower(std::string_view aText) {
-    std::string result;
+    std::string result (aText);
 // User-Defined-Code:AAAAAAGibt8lScWwevI=
-    result = aText;
     std::transform(result.begin(), result.end(), result.begin(),
                    [](unsigned char c){ return std::tolower(c); });
-    return result;
 // End-Of-UDC:AAAAAAGibt8lScWwevI=
     return  (result);
 }
 
 //
-// @brief TODO
+// @brief Convert all characters in a string to uppercase.
 //
-// @param[in]     aText
+// @param[in]     aText  The input string.
 //
-// @return The attribute value.
+// @return The uppercase string.
 //
 std::string toupper(std::string_view aText) {
-    std::string result;
+    std::string result (aText);
 // User-Defined-Code:AAAAAAGibuBgbMW6DoU=
-    result = aText;
     if (!result.empty()) {
         std::transform(result.begin(), result.end(), result.begin(),
                        [](unsigned char c){ return std::toupper(c); });
     }
-    return result;
 // End-Of-UDC:AAAAAAGibuBgbMW6DoU=
     return  (result);
 }
 
 //
-// @brief TODO
+// @brief Replace special characters (.,;:/() -) with underscores.
 //
-// @param[in]     aText
+// @param[in]     aText  The input string.
 //
-// @return The attribute value.
+// @return The normalized string.
 //
 std::string normalize(std::string_view aText) {
-    std::string result;
+    std::string result (aText);
 // User-Defined-Code:AAAAAAGibuBmMsXBx+w=
-    result = aText;
-    std::string to_replace("_.,;:/() -");
+    std::string to_replace;
+
+    to_replace = "_.,;:/() -";
     for (auto& c : result) {
         if (to_replace.find(c) != std::string::npos) {
             c = '_';
         }
     }
-    return result;
 // End-Of-UDC:AAAAAAGibuBmMsXBx+w=
     return  (result);
 }
 
 //
-// @brief TODO
+// @brief Escape special characters (
 //
-// @param[in]     aText
+// , \t, \\, ", \r, \b).
 //
-// @return The attribute value.
+// @param[in]     aText  The input string.
+//
+// @return The escaped string.
 //
 std::string escape(std::string_view aText) {
-    std::string result;
+    std::string result (aText);
 // User-Defined-Code:AAAAAAGibuBqc8XI4hk=
-    result = aText;
     std::string escaped;
+
     for (char c : result) {
         switch (c) {
             case '\n': escaped += "\\n"; break;
@@ -139,23 +142,23 @@ std::string escape(std::string_view aText) {
             default:   escaped += c; break;
         }
     }
-    return escaped;
+    result = escaped;
 // End-Of-UDC:AAAAAAGibuBqc8XI4hk=
     return  (result);
 }
 
 //
-// @brief TODO
+// @brief Escape HTML special characters (&, <, >, ", ').
 //
-// @param[in]     aText
+// @param[in]     aText  The input string.
 //
-// @return The attribute value.
+// @return The HTML-escaped string.
 //
 std::string escapeHTML(std::string_view aText) {
-    std::string result;
+    std::string result (aText);
 // User-Defined-Code:AAAAAAGibuB5+8XPG3I=
-    result = aText;
     std::string escaped;
+
     for (char c : result) {
         switch (c) {
             case '&':  escaped += "&amp;";  break;
@@ -166,22 +169,23 @@ std::string escapeHTML(std::string_view aText) {
             default:   escaped += c;       break;
         }
     }
-    return escaped;
+    result = escaped;
 // End-Of-UDC:AAAAAAGibuB5+8XPG3I=
     return  (result);
 }
 
 //
-// @brief TODO
+// @brief Convert HTML entities (>, <, ", ', &) back to their character equivalents.
 //
-// @param[in]     aText
+// @param[in]     aText  The input string.
 //
-// @return The attribute value.
+// @return The unescaped string.
 //
 std::string fromHTML(std::string_view aText) {
-    std::string result;
+    std::string result (aText);
 // User-Defined-Code:AAAAAAGibuB9U8XWjHk=
-    result = aText;
+    size_t pos;
+
     static const struct {
         std::string_view entity;
         char             replacement;
@@ -190,50 +194,49 @@ std::string fromHTML(std::string_view aText) {
         {"&apos;", '\''}, {"&amp;", '&'}
     };
     for (const auto& [entity, repl] : replacements) {
-        size_t pos;
         while ((pos = result.find(entity)) != std::string::npos) {
             result.replace(pos, entity.size(), 1, repl);
         }
     }
-    return result;
 // End-Of-UDC:AAAAAAGibuB9U8XWjHk=
     return  (result);
 }
 
 //
-// @brief TODO
+// @brief Replace spaces and slashes with dashes.
 //
-// @param[in]     aText
+// @param[in]     aText  The input string.
 //
-// @return The attribute value.
+// @return The string with dashes.
 //
 std::string toDash(std::string_view aText) {
-    std::string result;
+    std::string result (aText);
 // User-Defined-Code:AAAAAAGibuCAYcXdir4=
-    result = aText;
     for (auto& c : result) {
         if (c == ' ' || c == '/') {
             c = '-';
         }
     }
-    return result;
 // End-Of-UDC:AAAAAAGibuCAYcXdir4=
     return  (result);
 }
 
 //
-// @brief TODO
+// @brief Split a string into tokens using the specified delimiter characters.
 //
-// @param[in]     aLine
-// @param[in]     aDelimiter
+// Empty tokens are removed. Each token is trimmed of leading and trailing whitespace.
 //
-// @return The attribute value.
+// @param[in]     aLine      The input string.
+// @param[in]     aDelimiter The delimiter characters.
+//
+// @return The vector of tokens.
 //
 std::vector<std::string> tokenize(std::string_view aLine, std::string_view aDelimiter) {
     std::vector<std::string> result;
 // User-Defined-Code:AAAAAAGibuCDc8Xk4VI=
     size_t start = 0;
     size_t pos;
+
     while ((pos = aLine.find_first_of(aDelimiter, start)) != std::string_view::npos) {
         std::string token(aLine.substr(start, pos - start));
         token = trim(token);
@@ -249,24 +252,28 @@ std::vector<std::string> tokenize(std::string_view aLine, std::string_view aDeli
             result.push_back(std::move(token));
         }
     }
-    return result;
 // End-Of-UDC:AAAAAAGibuCDc8Xk4VI=
     return  (result);
 }
 
 //
-// @brief TODO
+// @brief Parse a type list from text.
 //
-// @param[in]     aText
+// Expects entries in the format "namespace::type" or "type".
+// Entries are separated by commas. Template parameters (<...>) are handled.
 //
-// @return The attribute value.
+// @param[in]     aText  The input string containing type definitions.
+//
+// @return The vector of (namespace, type) pairs.
 //
 std::vector<std::pair<std::string, std::string>> typelist(std::string_view aText) {
     std::vector<std::pair<std::string, std::string>> result;
 // User-Defined-Code:AAAAAAGibuCGgsXrZBY=
     int         state     = 0;
     int         paralevel = 0;
-    std::string ident, ns, typ;
+    std::string ident;
+    std::string ns;
+    std::string typ;
 
     auto emit = [&]() {
         if (!ns.empty() && !typ.empty()) {
@@ -314,7 +321,7 @@ std::vector<std::pair<std::string, std::string>> typelist(std::string_view aText
             if (c == ':') {
                 state = 3; // typename follows
             } else {
-                return result; // abort because of syntax error
+                // abort because of syntax error
             }
             break;
         case 3:
@@ -352,20 +359,20 @@ std::vector<std::pair<std::string, std::string>> typelist(std::string_view aText
     if (state == 4 || state == 1) {
         result.emplace_back(ns, ident);
     }
-    return result;
 // End-Of-UDC:AAAAAAGibuCGgsXrZBY=
     return  (result);
 }
 
 //
-// @brief TODO
+// @brief Get the current working directory.
 //
-// @return The attribute value.
+// @return The current working directory path.
 //
 std::string getcwd() {
     std::string result;
 // User-Defined-Code:AAAAAAGibuCJ8sXyoFg=
     char buf[4096];
+
 #if defined(_WIN32) || defined(_WIN64)
     if (_getcwd(buf, sizeof(buf)) != nullptr) {
         result = buf;
@@ -375,39 +382,43 @@ std::string getcwd() {
         result = buf;
     }
 #endif
-    return result;
 // End-Of-UDC:AAAAAAGibuCJ8sXyoFg=
     return  (result);
 }
 
 //
-// @brief TODO
+// @brief Create a directory.
 //
-// @param[in]     aPath
-// @param[in]     aMode
-// @param[in]     aCreateParents
+// If aCreateParents is true, all parent directories are created as well.
 //
-// @return The attribute value.
+// @param[in]     aPath          The directory path to create.
+// @param[in]     aMode          The permission mode (default 0755).
+// @param[in]     aCreateParents Whether to create parent directories (default true).
+//
+// @return 0 on success
+//         -1 on error.
 //
 int mkdir(std::string_view aPath, int aMode, bool aCreateParents) {
-    int result;
+    int result (-1);
 // User-Defined-Code:AAAAAAGibuCNesX5r+4=
-    result = -1;
+    int rc;
+    size_t i;
+    std::string path;
+
 #if defined(_WIN32) || defined(_WIN64)
     (void)aMode;
     if (aCreateParents) {
-        std::string path;
-        for (size_t i = 0; i < aPath.size(); ++i) {
+        for (i = 0; i < aPath.size(); ++i) {
             path += aPath[i];
             if (aPath[i] == '/' || aPath[i] == '\\') {
-                int rc = _mkdir(path.c_str());
+                rc = _mkdir(path.c_str());
                 if (rc != 0 && errno != EEXIST) {
                     return rc;
                 }
             }
         }
         if (!path.empty() && path.back() != '/' && path.back() != '\\') {
-            int rc = _mkdir(path.c_str());
+            rc = _mkdir(path.c_str());
             if (rc != 0 && errno != EEXIST) {
                 return rc;
             }
@@ -418,18 +429,17 @@ int mkdir(std::string_view aPath, int aMode, bool aCreateParents) {
     }
 #else
     if (aCreateParents) {
-        std::string path;
-        for (size_t i = 0; i < aPath.size(); ++i) {
+        for (i = 0; i < aPath.size(); ++i) {
             path += aPath[i];
             if (aPath[i] == '/') {
-                int rc = ::mkdir(path.c_str(), aMode);
+                rc = ::mkdir(path.c_str(), aMode);
                 if (rc != 0 && errno != EEXIST) {
                     return rc;
                 }
             }
         }
         if (!path.empty() && path.back() != '/') {
-            int rc = ::mkdir(path.c_str(), aMode);
+            rc = ::mkdir(path.c_str(), aMode);
             if (rc != 0 && errno != EEXIST) {
                 return rc;
             }
@@ -444,14 +454,15 @@ int mkdir(std::string_view aPath, int aMode, bool aCreateParents) {
 }
 
 //
-// @brief TODO
+// @brief Change the current working directory.
 //
-// @param[in]     aPath
+// @param[in]     aPath  The target directory path.
 //
-// @return The attribute value.
+// @return 0 on success
+//         -1 on error.
 //
 int chdir(std::string_view aPath) {
-    int result;
+    int result (-1);
 // User-Defined-Code:AAAAAAGibuCQusYAH2c=
     result = -1;
 #if defined(_WIN32) || defined(_WIN64)
@@ -459,20 +470,20 @@ int chdir(std::string_view aPath) {
 #else
     result = chdir(aPath.data());
 #endif
-    return result;
 // End-Of-UDC:AAAAAAGibuCQusYAH2c=
     return  (result);
 }
 
 //
-// @brief TODO
+// @brief Remove an empty directory.
 //
-// @param[in]     aPath
+// @param[in]     aPath  The directory path to remove.
 //
-// @return The attribute value.
+// @return 0 on success
+//         -1 on error.
 //
 int rmdir(std::string_view aPath) {
-    int result;
+    int result (-1);
 // User-Defined-Code:AAAAAAGibuCUGsYHp0k=
     result = -1;
 #if defined(_WIN32) || defined(_WIN64)
@@ -480,33 +491,38 @@ int rmdir(std::string_view aPath) {
 #else
     result = rmdir(aPath.data());
 #endif
-    return result;
 // End-Of-UDC:AAAAAAGibuCUGsYHp0k=
     return  (result);
 }
 
 //
-// @brief TODO
+// @brief Get the user's home directory.
 //
-// @return The attribute value.
+// On Linux, uses getpwuid_r(). On Windows, reads USERPROFILE environment variable.
+// Falls back to "/tmp/" if the home directory cannot be determined.
+//
+// @return The home directory path.
 //
 std::string homedir() {
     std::string result;
 // User-Defined-Code:AAAAAAGibuCXWsYOcn0=
+    struct passwd pwentry;
+    struct passwd *pwresult;
+    char          buffer[4096];
+    int           result_code;
+
 #if defined(_WIN32) || defined(_WIN64)
-    const char* home = std::getenv("USERPROFILE");
+    const char* home;
+    home = std::getenv("USERPROFILE");
     if (home) result = home;
 #else
-    struct passwd pwentry, *pwresult;
-    char          buffer[4096];
-    int           result_code = getpwuid_r(geteuid(), &pwentry, buffer, sizeof(buffer), &pwresult);
+    result_code = getpwuid_r(geteuid(), &pwentry, buffer, sizeof(buffer), &pwresult);
     if (result_code == 0 && pwresult != nullptr) {
         result = pwresult->pw_dir;
     } else {
         result = "/tmp/";
     }
 #endif
-    return result;
 // End-Of-UDC:AAAAAAGibuCXWsYOcn0=
     return  (result);
 }
