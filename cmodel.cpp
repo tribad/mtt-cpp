@@ -143,12 +143,15 @@ void CModel::Prepare(void) {
     }
     for (auto & a : MAssociation::Instances) {
         auto  assoc = std::dynamic_pointer_cast<CAssociation>(a.second);
-        assoc->Prepare();
 
-        if (assoc->ends[0] && (std::dynamic_pointer_cast<MAssociationEnd>(*assoc->ends[0])->Classifier) && (std::dynamic_pointer_cast<MAssociationEnd>(*assoc->ends[0])->Classifier->IsClassBased())) {
-            auto c = std::dynamic_pointer_cast<CClassBase>(*std::dynamic_pointer_cast<MAssociationEnd>(*assoc->ends[0])->Classifier);
+        if (assoc) {
+            assoc->Prepare();
 
-            c->AddAssoc(assoc);
+            if (assoc->ends[0] && (std::dynamic_pointer_cast<MAssociationEnd>(*assoc->ends[0])->Classifier) && (std::dynamic_pointer_cast<MAssociationEnd>(*assoc->ends[0])->Classifier->IsClassBased())) {
+                auto c = std::dynamic_pointer_cast<CClassBase>(*std::dynamic_pointer_cast<MAssociationEnd>(*assoc->ends[0])->Classifier);
+
+                c->AddAssoc(assoc);
+            }
         }
     }
 
