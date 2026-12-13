@@ -231,6 +231,7 @@ bool loadCxxGeneratorConfiguration(std::shared_ptr<MttXmlNode> docRoot) {
         if (doxygen) {
             gDoxygenCommentStart = doxygen->stringProperty("commentstart", "///");
         }
+
         
 
     }
