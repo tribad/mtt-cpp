@@ -99,6 +99,10 @@ std::string directory;
 std::string gPackageHeaderDir = "./";
 
 std::string gDoxygenCommentStart="///";
+std::string gCommentStart = "// ";
+std::string gCommentContinue = "// ";
+std::string gCommentEnd = "// ";
+
 int         gVerboseOutput = 0;
 
 std::set<std::string> gCardinalTypes = {"int", "long", "bool", "float", "double", "short", "char", "unsigned", "void"};

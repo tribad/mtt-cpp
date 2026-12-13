@@ -56,7 +56,9 @@ extern bool        gConstInArgumentRight;
 extern bool        gConstInReturnTypeRight;
 
 extern std::string gDoxygenCommentStart;
-
+extern std::string gCommentStart;
+extern std::string gCommentContinue;
+extern std::string gCommentEnd;
 extern std::string gStaticMemberPrefix;   // This is not used to automatic extend the member name
 extern std::string gStaticArgumentPrefix; //  This is not used to automatic exend the argument name
 extern bool        gInitMemberDefaultInInitializerList; // Member defaults shall be set through initializer list.
