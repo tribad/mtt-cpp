@@ -86,7 +86,9 @@ std::string escape(std::string_view aText) ;
 //
 std::string escapeHTML(std::string_view aText) ;
 //
-// @brief Convert HTML entities (>, <, ", ', &) back to their character equivalents.
+// @brief Convert HTML entities ('&gt;', '&lt;', '&quot;', '&apos;', '&amp;') back to their character
+//
+// equivalents.
 //
 // @param[in]     aText  The input string.
 //

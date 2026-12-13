@@ -93,10 +93,22 @@ std::string helper::fromHTML(const std::string & text) {
     std::string result = text;
 
     for (size_t h = 0 ; h < html.size(); ++h) {
-        size_t position;
+        size_t position = 0;
 
-        while ((position = result.find(html[h])) != std::string::npos) {
-            result.replace(position, html[h].size(), replacement[h]);
+        while ((position = result.find(html[h], position)) != std::string::npos) {
+            // Check if entity is protected by single quotes
+            bool protected_ = false;
+            size_t quote_before = result.rfind('\'', position);
+            size_t quote_after = result.find('\'', position + html[h].size());
+            if (quote_before != std::string::npos && quote_after != std::string::npos) {
+                protected_ = true;
+            }
+            if (!protected_) {
+                result.replace(position, html[h].size(), replacement[h]);
+                position += replacement[h].size();
+            } else {
+                position += html[h].size();
+            }
         }
     }
 

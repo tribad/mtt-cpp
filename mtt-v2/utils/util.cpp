@@ -175,7 +175,9 @@ std::string escapeHTML(std::string_view aText) {
 }
 
 //
-// @brief Convert HTML entities (>, <, ", ', &) back to their character equivalents.
+// @brief Convert HTML entities ('&gt;', '&lt;', '&quot;', '&apos;', '&amp;') back to their character
+//
+// equivalents.
 //
 // @param[in]     aText  The input string.
 //
@@ -184,7 +186,7 @@ std::string escapeHTML(std::string_view aText) {
 std::string fromHTML(std::string_view aText) {
     std::string result (aText);
 // User-Defined-Code:AAAAAAGibuB9U8XWjHk=
-    size_t pos;
+    size_t pos = 0;
 
     static const struct {
         std::string_view entity;
@@ -194,8 +196,20 @@ std::string fromHTML(std::string_view aText) {
         {"&apos;", '\''}, {"&amp;", '&'}
     };
     for (const auto& [entity, repl] : replacements) {
-        while ((pos = result.find(entity)) != std::string::npos) {
-            result.replace(pos, entity.size(), 1, repl);
+        while ((pos = result.find(entity, pos)) != std::string::npos) {
+            // Check if entity is protected by single quotes
+            bool protected_ = false;
+            size_t quote_before = result.rfind('\'', pos);
+            size_t quote_after = result.find('\'', pos + entity.size());
+            if (quote_before != std::string::npos && quote_after != std::string::npos) {
+                protected_ = true;
+            }
+            if (!protected_) {
+                result.replace(pos, entity.size(), 1, repl);
+                pos += 1;
+            } else {
+                pos += entity.size();
+            }
         }
     }
 // End-Of-UDC:AAAAAAGibuB9U8XWjHk=
