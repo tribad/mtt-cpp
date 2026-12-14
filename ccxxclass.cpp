@@ -1461,7 +1461,7 @@ void CCxxClass::DumpStaticAttributeDefinition(std::ostream& hdr) {
                     cname = tmptree.getFQN();
                 }
                 if ((a->Multiplicity == "1") || (a->Multiplicity.empty())) {
-                    hdr << cname << " " << name << "::" << a->name;
+                    hdr << cname << " " << mTypeTree.getFQN() << "::" << a->name;
                     if (a->defaultValue.empty()) {
                         hdr << ";\n";
                     } else {
@@ -1469,14 +1469,14 @@ void CCxxClass::DumpStaticAttributeDefinition(std::ostream& hdr) {
                     }
                 } else {
                     if ((a->Multiplicity == "1..*") || (a->Multiplicity == "*") || (a->Multiplicity == "0..*")) {
-                        hdr << "std::vector<" << cname << "> " << name << "::" << a->name;
+                        hdr << "std::vector<" << cname << "> " << mTypeTree.getFQN() << "::" << a->name;
                         if (a->defaultValue.empty()) {
                             hdr << ";\n";
                         } else {
                             hdr << " = {" << a->defaultValue <<  "};\n";
                         }
                     } else {
-                        hdr << cname << " " << name << "::" << a->name;
+                        hdr << cname << " " << mTypeTree.getFQN() << "::" << a->name;
                         hdr << "[" << a->Multiplicity << "];\n";
                     }
                 }
@@ -1685,7 +1685,7 @@ void CCxxClass::DumpOperationDefinition(std::ostream &src) {
                     }
                     if ((op->name != mTypeTree.mName) && (op->name != std::string("~") + mTypeTree.mName) && (!op->IsCastOperator())) {
                         src << op->GetReturnType(mNameSpace) << " ";
-                        src << mTypeTree.mName << "::" << op->name << "(" << pdef << ")";
+                        src << mTypeTree.getFQN() << "::" << op->name << "(" << pdef << ")";
                         if (op->isQuery) {
                             src << " const ";
                         }
@@ -1694,9 +1694,9 @@ void CCxxClass::DumpOperationDefinition(std::ostream &src) {
                         }
                     } else {
                         if (pdef == "void") {
-                            src << mTypeTree.mName << "::" << op->name << "()";
+                            src << mTypeTree.getFQN() << "::" << op->name << "()";
                         } else {
-                            src << mTypeTree.mName << "::" << op->name << "(" << pdef << ")";
+                            src << mTypeTree.getFQN() << "::" << op->name << "(" << pdef << ")";
                         }
                         if (op->isQuery) {
                             src << " const ";
@@ -1755,6 +1755,22 @@ void CCxxClass::DumpOperationDefinition(std::ostream &src) {
                     src << "}\n\n";
                 }
             }  //  end of checking stereotypes.
+        }
+    }
+}
+
+void CCxxClass::DumpEnclosedClassDefinitions(std::ostream& src) {
+    //
+    //  Recursively dump definitions for enclosed classes.
+    auto enclosed = getEnclosedClasses();
+    for (auto& e : enclosed) {
+        if ((e->type == eElementType::CxxClass) || (e->type == eElementType::Struct) || (e->type == eElementType::Union)) {
+            std::dynamic_pointer_cast<CCxxClass>(e)->DumpStaticAttributeDefinition(src);
+            std::dynamic_pointer_cast<CCxxClass>(e)->DumpPackageAttributeDefinition(src);
+            std::dynamic_pointer_cast<CCxxClass>(e)->DumpSerializerDefinition(src);
+            std::dynamic_pointer_cast<CCxxClass>(e)->DumpOperationDefinition(src);
+            // Recursively process enclosed classes of this enclosed class
+            std::dynamic_pointer_cast<CCxxClass>(e)->DumpEnclosedClassDefinitions(src);
         }
     }
 }
@@ -1939,7 +1955,7 @@ void CCxxClass::DumpSerializerDecl(std::ostream& aHdr, int indent) const {
 void CCxxClass::DumpSerializerDefinition(std::ostream& aSrc) {
     if (mSerialize) {
         aSrc <<
-            "size_t " << name << "::getSize(void) {\n"
+            "size_t " << mTypeTree.getFQN() << "::getSize(void) {\n"
             "    size_t retval = 0;\n\n";
         
         for (auto & gi : Generalization) {
@@ -1963,7 +1979,7 @@ void CCxxClass::DumpSerializerDefinition(std::ostream& aSrc) {
         aSrc <<
             "    return retval;\n"
             "}\n"
-            "void* " << name << "::pack(void* aToPtr) {\n"
+            "void* " << mTypeTree.getFQN() << "::pack(void* aToPtr) {\n"
             "    uint8_t* retval = static_cast<uint8_t*>(aToPtr);\n\n";
         
         for (auto & gi : Generalization) {
@@ -1998,7 +2014,7 @@ void CCxxClass::DumpSerializerDefinition(std::ostream& aSrc) {
         aSrc <<
             "    return retval;\n"
             "}\n"
-            "void* " << name << "::unpack(void* aFromPtr) {\n"
+            "void* " << mTypeTree.getFQN() << "::unpack(void* aFromPtr) {\n"
             "    uint8_t* retval = static_cast<uint8_t*>(aFromPtr);\n\n";
         
         for (auto & gi : Generalization) {
@@ -2350,6 +2366,10 @@ void CCxxClass::Dump(std::shared_ptr<MModel> model) {
 //        DumpQtConnectorDefinition(src);
         DumpSerializerDefinition(src);
         DumpOperationDefinition(src);
+
+        //
+        //  Dump definitions for enclosed classes (recursively).
+        DumpEnclosedClassDefinitions(src);
 
         if (gNameSpaceInCPP) {
             DumpNameSpaceClosing(src);

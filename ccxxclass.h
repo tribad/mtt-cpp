@@ -105,6 +105,7 @@ public:
     void DumpForwards(std::ostream& file);
 
     void DumpClassDecl(std::ostream& file, int indent);
+    void DumpEnclosedClassDefinitions(std::ostream& src);
 public:
 private:
     void CollectForwards(std::shared_ptr<CClassBase> aClass);
