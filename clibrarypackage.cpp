@@ -154,7 +154,7 @@ void CLibraryPackage::Dump(std::shared_ptr<MModel> model) {
         //  If the class is in a different package it should be one of the subpackages.
         if ( ci->parent && (ci->parent != sharedthis<MElement>()) && (ci->parent->IsPackageBased())) {
             std::string pathto = GetPathToPackage(ci->parent);
-            if ((ci->type == eElementType::SimObject) || (ci->type == eElementType::CxxClass) || (ci->type == eElementType::CClass)) {
+            if ((ci->type == eElementType::SimObject) || (ci->type == eElementType::CxxClass) || (ci->type == eElementType::CClass) || (ci->type == eElementType::Struct) || (ci->type == eElementType::Union)) {
                 auto cc = std::dynamic_pointer_cast<CClassBase>(ci);
                 //
                 //  Do not expect a cpp file for templates.
@@ -174,7 +174,7 @@ void CLibraryPackage::Dump(std::shared_ptr<MModel> model) {
             //  Remove last element from path-stack. Was for the subpackage.
             cmodel->pathstack.pop_back();
         } else {
-            if ((ci->type == eElementType::SimObject) || (ci->type == eElementType::CxxClass) || (ci->type == eElementType::CClass)) {
+            if ((ci->type == eElementType::SimObject) || (ci->type == eElementType::CxxClass) || (ci->type == eElementType::CClass) || (ci->type == eElementType::Struct) || (ci->type == eElementType::Union)) {
                 auto cc = std::dynamic_pointer_cast<CClassBase>(ci);
                 //
                 //  Do not expect a cpp file for templates.

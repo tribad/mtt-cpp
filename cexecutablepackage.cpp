@@ -103,7 +103,7 @@ void CExecutablePackage::Dump(std::shared_ptr<MModel> model) {
         //  If the class is in a different package it should be one of the subpackages.
         if ( (c->parent) && (c->parent != sharedthis<MElement>()) && (c->parent->IsPackageBased())) {
             std::string pathto = GetPathToPackage(c->parent);
-            if ((c->type == eElementType::SimObject) || (c->type == eElementType::CxxClass) || (c->type == eElementType::CClass)) {
+            if ((c->type == eElementType::SimObject) || (c->type == eElementType::CxxClass) || (c->type == eElementType::CClass) || (c->type == eElementType::Struct) || (c->type == eElementType::Union)) {
                 modules.push_back("./"+pathto+"/"+c->name);
             }
             //
@@ -114,7 +114,7 @@ void CExecutablePackage::Dump(std::shared_ptr<MModel> model) {
             //  Remove last element from path-stack. Was for the subpackage.
             cmodel->pathstack.pop_back();
         } else {
-            if ((c->type == eElementType::SimObject) || (c->type == eElementType::CxxClass) || (c->type == eElementType::CClass)) {
+            if ((c->type == eElementType::SimObject) || (c->type == eElementType::CxxClass) || (c->type == eElementType::CClass) || (c->type == eElementType::Struct) || (c->type == eElementType::Union)) {
                 modules.push_back(c->name);
             }
             c->Dump(model);

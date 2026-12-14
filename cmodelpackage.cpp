@@ -63,7 +63,7 @@ void CModelPackage::Dump(std::shared_ptr<MModel> model) {
     DumpMakefileHeader(makefile, OutputName+".so");
 #endif
     for (auto & i : Classes) {
-        if ((i->type == eElementType::SimObject) || (i->type == eElementType::CxxClass) || (i->type == eElementType::CClass)) {
+        if ((i->type == eElementType::SimObject) || (i->type == eElementType::CxxClass) || (i->type == eElementType::CClass) || (i->type == eElementType::Struct) || (i->type == eElementType::Union)) {
             modules.push_back(i->name);
         }
         i->Dump(model);
