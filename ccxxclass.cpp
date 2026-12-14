@@ -2763,6 +2763,42 @@ uint8_t CCxxClass::getOneOfFive() {
 }
 
 
+void CCxxClass::DumpClassCommentHeader(std::ostream& file, int indent) {
+    std::string filler;
+    filler.assign(indent, ' ');
+
+    file << filler << gDoxygenCommentStart << std::endl;
+    if (comment.empty()) {
+        file << filler << gDoxygenCommentStart << " @brief TODO: Add class description\n";
+    } else {
+        auto com = GetComment();
+        //
+        //  Dump the brief line.
+        std::string brief = *com.begin();
+
+        file << filler << gDoxygenCommentStart << " @brief";
+        if (!brief.empty()) {
+            file << " " << brief << std::endl;
+        }
+        else {
+            file << std::endl;
+        }
+        if (com.size() > 1) {
+            file << filler << gDoxygenCommentStart << std::endl;
+            //
+            //  Start one line of the beginning.
+            for (auto i = ++com.begin(); i != com.end(); ++i) {
+                if (!(*i).empty()) {
+                    file << filler << gDoxygenCommentStart << ' ' << *i << std::endl;
+                }
+            }
+        }
+    }
+    //
+    //  Empty comment line at end-of-block.
+    file << filler << gDoxygenCommentStart << std::endl;
+}
+
 void CCxxClass::DumpClassDecl(std::ostream& file, int indent) {
     std::string filler;
     filler.assign(indent, ' ');
@@ -2772,11 +2808,7 @@ void CCxxClass::DumpClassDecl(std::ostream& file, int indent) {
 //    file << filler << "//\n" << filler << "//  type aliases\n";
     DumpAliases(hdr, indent);
 
-    if (comment.empty()) {
-        file << filler << gDoxygenCommentStart << std::endl << filler << gDoxygenCommentStart << "  TODO: Add class description\n";
-    } else {
-        DumpComment(file, indent, 120, gDoxygenCommentStart, gDoxygenCommentStart, gDoxygenCommentStart);
-    }
+    DumpClassCommentHeader(file, indent);
     //
     //  Dump the template prefix if this is a template class.
     if (isTemplateClass()) {

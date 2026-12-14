@@ -380,7 +380,6 @@ void CClassBase::DumpFileHeader(std::ofstream &s, const std::string& fname, cons
         output.replace(position, cMailTag.size(), aEmail);
     }
     s << output;
-    DumpComment(s, 0, 100, "/*", " *", " */");
 }
 
 void CClassBase::DumpGuardHead(std::ofstream &s, const std::string& name, std::string aNameSpace)
