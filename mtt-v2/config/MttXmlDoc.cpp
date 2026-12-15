@@ -20,13 +20,6 @@
 // HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
 // CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE
 // OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-/*
- * Load and manage an XML document.
- * 
- * Wraps a libxml2 xmlDoc pointer and provides convenient access to
- * the root element. Handles file loading and schema validation.
- * All string comparisons are case-insensitive for element names.
- */
 #include <libxml/parser.h>
 #include <string_view>
 #include <memory>

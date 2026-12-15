@@ -1,11 +1,11 @@
 ################################################################################################################
 ##
-##  Makefile for Utils.so
+##  Makefile for utils.so
 ##
 ##  Copyrights by Hans-Juergen Lange <hjl@simulated-universe.de>. All rights reserved.
 ##
 ################################################################################################################
-PROJ=Utils
+PROJ=utils
 
 SRC+=\
     util.cpp

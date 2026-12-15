@@ -24,26 +24,88 @@
 #ifndef CONFIGURATION_INC
 #define CONFIGURATION_INC
 //
-//  TODO: Add class description
+// @brief TODO: Add class description
+//
 struct Configuration {
 public: // For enclosed class.
     //
-    //  TODO: Add class description
+    // @brief TODO: Add class description
+    //
     struct CxxConfiguration {
     public: // For enclosed class.
         //
-        //  TODO: Add class description
+        // @brief TODO: Add class description
+        //
         struct CxxHeaders {
+        public:
+            //
+            // @brief Load configuration from an XML node.
+            //
+            // Reads attributes and content from the given XML node and populates
+            // the member variables with the parsed values. Missing attributes
+            // fall back to the default values defined in the struct.
+            //
+            // @param[in]     aNode   The XML node to read configuration from.
+            //
+            // @return true if the node was processed successfully
+            //         false otherwise.
+            //
+            //
+            bool load(std::shared_ptr<MttXmlNode> aNode) noexcept;
         public:
             std::string mDefaultFileHeader;
             std::string mHppFileHeader;
             std::string mHFileHeader;
-            std::string mCxxFileHeader;
+            std::string mCppFileHeader;
         };
         //
-        //  TODO: Add class description
+        // @brief TODO: Add class description
+        //
         struct CxxCodeStyle {
+        public:
+            //
+            // @brief Load configuration from an XML node.
+            //
+            // Reads attributes and content from the given XML node and populates
+            // the member variables with the parsed values. Missing attributes
+            // fall back to the default values defined in the struct.
+            //
+            // @param[in]     aNode   The XML node to read configuration from.
+            //
+            // @return true if the node was processed successfully
+            //         false otherwise.
+            //
+            //
+            bool load(std::shared_ptr<MttXmlNode> aNode) noexcept;
+        public:
+            bool        mNamespaceInSource = false;
+            bool        mConstInArgumentRight = false;
+            bool        mConstInReturnTypeRight = false;
+            bool        mGenerateSelfContainedHeader = false;
+            bool        mUseSelfContainedHeaderInCPP = false;
+            bool        mUsePragmaOnce = true;
+            bool        mUseNamespaceInGuards = false;
+            bool        mRuleOfFive = false;
+            bool        mInitMemberDefaultInInitializerList = false;
+            std::string mHeaderGuardExtension = "_INC";
+            std::string mMemberPrefix = "m";
+            std::string mArgumentPrefix = "a";
         };
+    public:
+        //
+        // @brief Load configuration from an XML node.
+        //
+        // Reads attributes and content from the given XML node and populates
+        // the member variables with the parsed values. Missing attributes
+        // fall back to the default values defined in the struct.
+        //
+        // @param[in]     aNode   The XML node to read configuration from.
+        //
+        // @return true if the node was processed successfully
+        //         false otherwise.
+        //
+        //
+        bool load(std::shared_ptr<MttXmlNode> aNode) noexcept;
     public:
         std::string                                   mDoxygenCommentStart = "// ";
         std::string                                   mPackageHeaderDir = "./";
@@ -51,26 +113,63 @@ public: // For enclosed class.
         Configuration::CxxConfiguration::CxxCodeStyle mStyle;
     };
     //
-    //  TODO: Add class description
+    // @brief TODO: Add class description
+    //
     struct OutputConfig {
+    public:
+        //
+        // @brief Load configuration from an XML node.
+        //
+        // Reads attributes and content from the given XML node and populates
+        // the member variables with the parsed values. Missing attributes
+        // fall back to the default values defined in the struct.
+        //
+        // @param[in]     aNode   The XML node to read configuration from.
+        //
+        // @return true if the node was processed successfully
+        //         false otherwise.
+        //
+        //
+        bool load(std::shared_ptr<MttXmlNode> aNode) noexcept;
     public:
         std::string mDirectory = "./";
     };
     //
-    //  TODO: Add class description
+    // @brief TODO: Add class description
+    //
     struct ModelConfig {
+    public:
+        //
+        // @brief Load configuration from an XML node.
+        //
+        // Reads attributes and content from the given XML node and populates
+        // the member variables with the parsed values. Missing attributes
+        // fall back to the default values defined in the struct.
+        //
+        // @param[in]     aNode   The XML node to read configuration from.
+        //
+        // @return true if the node was processed successfully
+        //         false otherwise.
+        //
+        //
+        bool load(std::shared_ptr<MttXmlNode> aNode) noexcept;
     public:
         std::string mPath;
         std::string mId;
-        bool        mDumpStarted = false;
+        bool        mDumpStarted = true;
     };
 public:
     //
-    // @brief TODO
+    // @brief Load configuration from an XML node.
     //
-    // @param[in]     aNode
+    // Reads attributes and content from the given XML node and populates
+    // the member variables with the parsed values. Missing attributes
+    // fall back to the default values defined in the struct.
     //
-    // @return
+    // @param[in]     aNode   The XML node to read configuration from.
+    //
+    // @return true if the node was processed successfully
+    //         false otherwise.
     //
     //
     bool load(std::shared_ptr<MttXmlNode> aNode) noexcept;

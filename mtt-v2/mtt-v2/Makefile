@@ -18,8 +18,8 @@ STATICLIBS+=
 
 DYNLIBS+=\
      -lConfiguration\
-     -llibxml2\
-     -lUtils
+     -lxml2\
+     -lutils
 
 LIBPATH+=\
      -L../config/\

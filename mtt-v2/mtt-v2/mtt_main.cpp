@@ -20,9 +20,6 @@
 // HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
 // CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE
 // OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-/*
- * The application main class.
- */
 #include <string>
 #include <iostream>
 #include "mtt_main.h"
@@ -98,11 +95,20 @@ int main(const int  argc, const char* argv[]) {
 
     //
     //  Load configuration file if specified.
-    //  TODO: implement loadConfig for v2
     //
     if (!configurationfile.empty()) {
-        // TODO: loadConfig(configurationfile)
-        std::cerr << "Configuration loading not yet implemented" << std::endl;
+        Configuration config;
+        MttXmlDoc xmlDoc;
+        if (xmlDoc.readFile(configurationfile)) {
+            auto root = xmlDoc.getRoot();
+            if (root && config.load(root)) {
+                std::cout << "Configuration loaded successfully from: " << configurationfile << std::endl;
+            } else {
+                std::cerr << "Failed to parse configuration from: " << configurationfile << std::endl;
+            }
+        } else {
+            std::cerr << "Failed to read configuration file: " << configurationfile << std::endl;
+        }
     }
 
     //

@@ -26,7 +26,8 @@
 namespace util
 {
 //
-//  TODO: Add class description
+// @brief TODO: Add class description
+//
 class util {
 };
 //

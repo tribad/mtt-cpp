@@ -9,7 +9,8 @@ PROJ=Configuration
 
 SRC+=\
     MttXmlNode.cpp\
-    MttXmlDoc.cpp
+    MttXmlDoc.cpp\
+    Configuration.cpp
 
 OBJ=$(SRC:.cpp=.o)
 

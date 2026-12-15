@@ -20,19 +20,12 @@
 // HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
 // CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE
 // OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-/*
- * Represents a single XML node in the document tree.
- * 
- * Wraps a libxml2 xmlNode pointer and provides convenient access to
- * child nodes, attributes, and element content. All string comparisons
- * are case-insensitive for element names.
- */
 #pragma once
 #ifndef MTTXMLNODE_INC
 #define MTTXMLNODE_INC
 //
-// Represents a single XML node in the document tree.
-// 
+// @brief Represents a single XML node in the document tree.
+//
 // Wraps a libxml2 xmlNode pointer and provides convenient access to
 // child nodes, attributes, and element content. All string comparisons
 // are case-insensitive for element names.
